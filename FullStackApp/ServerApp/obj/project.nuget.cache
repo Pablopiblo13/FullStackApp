@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "SC4LDNzodUQ=",
+  "success": true,
+  "projectFilePath": "/Users/pablopiblo13/Desktop/Projet integracion completa/FullStackApp/ServerApp/ServerApp.csproj",
+  "expectedPackageFiles": [
+    "/Users/pablopiblo13/.nuget/packages/microsoft.aspnetcore.openapi/10.0.16/microsoft.aspnetcore.openapi.10.0.16.nupkg.sha512",
+    "/Users/pablopiblo13/.nuget/packages/microsoft.openapi/2.13.0/microsoft.openapi.2.13.0.nupkg.sha512"
+  ],
+  "logs": []
+}

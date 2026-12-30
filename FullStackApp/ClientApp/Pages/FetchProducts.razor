@@ -1,0 +1,69 @@
+@page "/fetchproducts"
+@using System.Net.Http.Json
+@using System.Text.Json
+@using ClientApp.Models
+@inject HttpClient HttpClient
+@inject ILogger<FetchProducts> Logger
+
+<PageTitle>Inventario</PageTitle>
+
+<h3>Lista de productos</h3>
+
+@if (!string.IsNullOrWhiteSpace(errorMessage))
+{
+    <div class="alert alert-danger" role="alert">@errorMessage</div>
+}
+else if (products is null)
+{
+    <p>Cargando...</p>
+}
+else if (products.Length == 0)
+{
+    <p>No hay productos disponibles.</p>
+}
+else
+{
+    <ul>
+        @foreach (var product in products)
+        {
+            <li>
+                @product.Name - @product.Price.ToString("C") -
+                Stock: @product.Stock -
+                Categoría: @product.Category.Name
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    private Product[]? products;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            using var response = await HttpClient.GetAsync(
+                "api/productlist",
+                HttpCompletionOption.ResponseHeadersRead);
+            response.EnsureSuccessStatusCode();
+
+            var result = await response.Content.ReadFromJsonAsync<Product[]>();
+            if (result is null)
+            {
+                errorMessage = "La API devolvió una respuesta JSON vacía.";
+                return;
+            }
+
+            products = result;
+        }
+        catch (Exception exception) when (
+            exception is HttpRequestException
+                or JsonException
+                or NotSupportedException)
+        {
+            Logger.LogError(exception, "No se pudo cargar la lista de productos.");
+            errorMessage = "No se pudo cargar la lista de productos. Comprueba la API y vuelve a intentarlo.";
+        }
+    }
+}
